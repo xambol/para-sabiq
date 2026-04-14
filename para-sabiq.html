@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para Sabiq 💕</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Montserrat:wght@200;300&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    min-height: 100vh;
+    background: #0a0005;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Cormorant Garamond', serif;
+    overflow: hidden;
+  }
+
+  .particles { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
+
+  .heart-particle {
+    position: absolute;
+    opacity: 0;
+    animation: floatUp linear infinite;
+    color: #ff6b9d;
+  }
+
+  @keyframes floatUp {
+    0% { opacity: 0; transform: translateY(0) scale(0.5) rotate(0deg); }
+    10% { opacity: 0.7; }
+    90% { opacity: 0.3; }
+    100% { opacity: 0; transform: translateY(-100vh) scale(1) rotate(20deg); }
+  }
+
+  .orb { position: fixed; border-radius: 50%; filter: blur(80px); pointer-events: none; z-index: 0; }
+  .orb1 { width: 400px; height: 400px; background: radial-gradient(circle, rgba(180,50,100,0.15), transparent); top: -100px; left: -100px; animation: drift1 12s ease-in-out infinite; }
+  .orb2 { width: 300px; height: 300px; background: radial-gradient(circle, rgba(255,100,150,0.1), transparent); bottom: -80px; right: -80px; animation: drift2 15s ease-in-out infinite; }
+
+  @keyframes drift1 { 0%,100%{transform:translate(0,0)} 50%{transform:translate(30px,20px)} }
+  @keyframes drift2 { 0%,100%{transform:translate(0,0)} 50%{transform:translate(-20px,-30px)} }
+
+  .scene {
+    position: relative; z-index: 1;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    min-height: 100vh; width: 100%; padding: 40px 20px;
+  }
+
+  .frase-container {
+    text-align: center;
+    animation: fadeInScale 1.5s ease forwards;
+    position: absolute; top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 90%; max-width: 600px;
+  }
+
+  @keyframes fadeInScale {
+    0% { opacity: 0; transform: translate(-50%,-50%) scale(0.85); }
+    100% { opacity: 1; transform: translate(-50%,-50%) scale(1); }
+  }
+
+  .nombre {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3rem, 10vw, 6rem);
+    font-weight: 300; font-style: italic;
+    color: #f5c2d8; letter-spacing: 0.1em;
+    animation: glowPulse 3s ease-in-out infinite;
+    margin-bottom: 20px;
+  }
+
+  @keyframes glowPulse {
+    0%,100% { text-shadow: 0 0 40px rgba(255,107,157,0.4); }
+    50% { text-shadow: 0 0 80px rgba(255,107,157,0.8), 0 0 120px rgba(255,107,157,0.3); }
+  }
+
+  .linea-decorativa {
+    width: 0; height: 1px;
+    background: linear-gradient(to right, transparent, #f5c2d8, transparent);
+    margin: 0 auto 25px;
+    animation: expandLine 1.5s ease 0.8s forwards;
+  }
+
+  @keyframes expandLine { to { width: 250px; } }
+
+  .frase {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.2rem, 3vw, 1.7rem);
+    font-weight: 300; font-style: italic;
+    color: #e8a8c0; line-height: 1.8;
+    opacity: 0; animation: fadeUp 1.2s ease 1s forwards;
+    letter-spacing: 0.05em;
+  }
+
+  .frase-sub {
+    font-family: 'Montserrat', sans-serif;
+    font-size: clamp(0.65rem, 1.5vw, 0.8rem);
+    font-weight: 200; letter-spacing: 0.3em;
+    color: #c9829e; text-transform: uppercase;
+    margin-top: 15px;
+    opacity: 0; animation: fadeUp 1.2s ease 1.5s forwards;
+  }
+
+  @keyframes fadeUp {
+    0% { opacity: 0; transform: translateY(20px); }
+    100% { opacity: 1; transform: translateY(0); }
+  }
+
+  .btn-ver {
+    margin-top: 40px; padding: 14px 42px;
+    background: transparent;
+    border: 1px solid rgba(245,194,216,0.5);
+    color: #f5c2d8;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.7rem; font-weight: 300;
+    letter-spacing: 0.35em; text-transform: uppercase;
+    cursor: pointer;
+    opacity: 0; animation: fadeUp 1.2s ease 2s forwards;
+    transition: all 0.4s ease;
+    position: relative; overflow: hidden;
+  }
+
+  .btn-ver::before {
+    content: ''; position: absolute;
+    top: 0; left: -100%; width: 100%; height: 100%;
+    background: rgba(245,194,216,0.1);
+    transition: left 0.4s ease;
+  }
+
+  .btn-ver:hover::before { left: 0; }
+  .btn-ver:hover { border-color: rgba(245,194,216,0.9); box-shadow: 0 0 30px rgba(255,107,157,0.2); }
+
+  .gif-container {
+    display: none; flex-direction: column;
+    align-items: center; gap: 28px; text-align: center;
+    position: absolute; top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 90%; max-width: 500px;
+  }
+
+  .gif-container.visible {
+    display: flex;
+    animation: revealGif 1.2s ease forwards;
+  }
+
+  @keyframes revealGif {
+    0% { opacity: 0; transform: translate(-50%,-50%) scale(0.9); }
+    100% { opacity: 1; transform: translate(-50%,-50%) scale(1); }
+  }
+
+  .gif-frame {
+    position: relative; border-radius: 4px; overflow: hidden; width: 100%;
+  }
+
+  .gif-frame::before, .gif-frame::after {
+    content: ''; position: absolute;
+    width: 30px; height: 30px;
+    border-color: #f5c2d8; border-style: solid; z-index: 2;
+  }
+
+  .gif-frame::before { top: -1px; left: -1px; border-width: 1px 0 0 1px; }
+  .gif-frame::after { bottom: -1px; right: -1px; border-width: 0 1px 1px 0; }
+
+  .gif-frame img {
+    display: block; width: 100%;
+    border-radius: 2px;
+    filter: brightness(0.95) contrast(1.05);
+  }
+
+  .mensaje-final {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1rem, 2.5vw, 1.4rem);
+    font-style: italic; color: #e8a8c0;
+    letter-spacing: 0.06em; line-height: 1.7;
+  }
+
+  .corazon-final {
+    color: #ff6b9d; font-size: 1.6rem;
+    animation: latido 1.2s ease-in-out infinite;
+  }
+
+  @keyframes latido {
+    0%,100% { transform: scale(1); }
+    50% { transform: scale(1.25); }
+  }
+
+  .hidden { display: none !important; }
+</style>
+</head>
+<body>
+
+<div class="orb orb1"></div>
+<div class="orb orb2"></div>
+<div class="particles" id="particles"></div>
+
+<div class="scene">
+  <div class="frase-container" id="fase1">
+    <div class="nombre">Sabiq</div>
+    <div class="linea-decorativa"></div>
+    <div class="frase">
+      "Hay personas que llegan a tu vida<br>
+      y sin avisar, se convierten en tu lugar favorito."
+    </div>
+    <div class="frase-sub">para ti, con todo mi amor</div>
+    <button class="btn-ver" onclick="mostrarGif()">Ver tu regalo ♡</button>
+  </div>
+
+  <div class="gif-container" id="fase2">
+    <div class="gif-frame">
+      <img src="https://media0.giphy.com/media/v1.Y2lkPTc5MGI3NjExcWkzc2ZncGtncnk2YmgzM2w0OXJiN3ZveDIxY3puMGd6bnd1MzNvYyZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/i71v2XyuWtI7JpGBBG/giphy.gif" alt="Para Sabiq con amor">
+    </div>
+    <div class="mensaje-final">
+      Eres lo más bonito que me ha pasado. 🌹
+    </div>
+    <div class="corazon-final">♥</div>
+  </div>
+</div>
+
+<script>
+  function crearCorazones() {
+    const container = document.getElementById('particles');
+    const simbolos = ['♡', '♥', '·', '✦'];
+    for (let i = 0; i < 18; i++) {
+      const el = document.createElement('div');
+      el.classList.add('heart-particle');
+      el.textContent = simbolos[Math.floor(Math.random() * simbolos.length)];
+      el.style.left = Math.random() * 100 + 'vw';
+      el.style.top = Math.random() * 100 + 'vh';
+      el.style.fontSize = (8 + Math.random() * 10) + 'px';
+      el.style.animationDuration = (8 + Math.random() * 14) + 's';
+      el.style.animationDelay = (Math.random() * 10) + 's';
+      container.appendChild(el);
+    }
+  }
+
+  function mostrarGif() {
+    const fase1 = document.getElementById('fase1');
+    const fase2 = document.getElementById('fase2');
+    fase1.style.transition = 'opacity 0.8s ease, transform 0.8s ease';
+    fase1.style.opacity = '0';
+    fase1.style.transform = 'translate(-50%, -50%) scale(0.95)';
+    setTimeout(() => {
+      fase1.classList.add('hidden');
+      fase2.classList.add('visible');
+    }, 800);
+  }
+
+  crearCorazones();
+</script>
+</body>
+</html>
